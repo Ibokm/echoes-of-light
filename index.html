@@ -1340,7 +1340,7 @@ window.__g={startHelp,help,showMap,setLang,get NC(){return NC},openMemo,playScen
   if(location.protocol!=='https:'||!navigator.sendBeacon)return;
   var q=new URLSearchParams(location.search),src=(q.get('s')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);
   if(!src){var r=document.referrer||'';src=/instagram/i.test(navigator.userAgent+r)?'ig':/telegram/i.test(navigator.userAgent+r)||window.TelegramWebviewProxy?'tg':r?'web':'direct';}
-  function send(e,m,l){try{navigator.sendBeacon('https://echoes-of-light.maron202410.workers.dev/api/e',JSON.stringify({e:e,m:m||'',l:l||0,s:src}));}catch(x){}}
+  function send(e,m,l){var b=JSON.stringify({e:e,m:m||'',l:l||0,s:src}),W='https://echoes-of-light.maron202410.workers.dev/api/e';function fb(){try{navigator.sendBeacon(W,b);}catch(x){}}try{fetch('https://echoes-of-light-count.pages.dev/api/e',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:b}).catch(fb);}catch(x){fb();}}
   var seen=null;try{seen=localStorage.getItem('eol_seen');if(!seen)localStorage.setItem('eol_seen','1');}catch(x){}
   send('open');if(!seen)send('new');
   var st=false,wn=false,lastKey='';
